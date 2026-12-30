@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/lib/content";
+import { workCaseStudies } from "@/lib/work";
 
-const base = "https://userise.co";
+const base = "https://explode.studio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/about", "/services", "/pricing", "/work", "/contact", "/terms"];
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.7,
   }));
 
-  const studyPages = caseStudies.map((c) => ({
+  const studyPages = workCaseStudies.map((c) => ({
     url: `${base}/work/${c.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
